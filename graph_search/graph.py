@@ -15,6 +15,7 @@ class Graph:
         self.add_node(v)
         self.adjacency[u][v] = weight
         self.adjacency[v][u] = weight
+        
     
     def neighbors(self, node):
         
@@ -46,7 +47,9 @@ class Graph:
         )
             
     
-    
+    def print_graph(self):
+        
+        return self.adjacency
     
     
     
@@ -71,6 +74,7 @@ if __name__== "__main__":
     # print(g.path_cost(path = ["A"]))
     
     g = Graph()
+    
 
     g.add_edge("A", "B", 2)
     g.add_edge("A", "C", 4)
@@ -78,6 +82,10 @@ if __name__== "__main__":
     g.add_edge("B", "D", 7)
     g.add_edge("C", "E", 3)
     g.add_edge("D", "E", 2)
+    
+    print(g.print_graph())
+    
+    
 
     # assert g.path_cost(["A", "B"]) == 2
     # assert g.path_cost(["A", "C", "E"]) == 7
