@@ -2,6 +2,7 @@ from itertools import pairwise
 import timeit
 import statistics
 
+
 class Graph:
     
     def __init__(self):
@@ -86,6 +87,8 @@ if __name__== "__main__":
     print(g.print_graph())
     
     
+    
+    
 
     # assert g.path_cost(["A", "B"]) == 2
     # assert g.path_cost(["A", "C", "E"]) == 7
@@ -98,7 +101,7 @@ if __name__== "__main__":
     
 
     # path = ["A", "B", "C", "E"]
-    path = ["A", "B"] * 500
+    # path = ["A", "B"] * 500
 
     # for method in [
     #     g.path_cost,
@@ -114,17 +117,17 @@ if __name__== "__main__":
         
     
 
-    for method in [
-        g.path_cost,
-        g.path_cost_zip,
-        g.path_cost_pairwise
-    ]:
-        results = timeit.repeat(
-            lambda: method(path),
-            repeat=7,
-            number=10_000
-        )
+    # for method in [
+    #     g.path_cost,
+    #     g.path_cost_zip,
+    #     g.path_cost_pairwise
+    # ]:
+    #     results = timeit.repeat(
+    #         lambda: method(path),
+    #         repeat=7,
+    #         number=10_000
+    #     )
 
-        print(method.__name__)
-        print("Min:", min(results) / 10_000)
-        print("Median:", statistics.median(results) / 10_000)
+    #     print(method.__name__)
+    #     print("Min:", min(results) / 10_000)
+    #     print("Median:", statistics.median(results) / 10_000)

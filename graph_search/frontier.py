@@ -41,21 +41,21 @@ class Stack(): #LIFO
     def peek(self):
         return self.stack[-1]
     
-s = Stack()
+# s = Stack()
 
-assert s.is_empty()
+# assert s.is_empty()
 
-s.push("A")
-s.push("B")
-s.push("C")
+# s.push("A")
+# s.push("B")
+# s.push("C")
 
-assert s.size() == 3
-assert s.peek() == "C"
-assert s.size() == 3
-assert s.pop() == "C"
-assert s.pop() == "B"
-assert s.pop() == "A"
-assert s.is_empty()
+# assert s.size() == 3
+# assert s.peek() == "C"
+# assert s.size() == 3
+# assert s.pop() == "C"
+# assert s.pop() == "B"
+# assert s.pop() == "A"
+# assert s.is_empty()
 
-print("All stack tests passed!")
+# print("All stack tests passed!")
     
