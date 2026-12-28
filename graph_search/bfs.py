@@ -44,12 +44,6 @@ def reconstruct_path(parent, goal):
     return path
         
 
-    
-    
-    
-    
-    return path
-
 if __name__== '__main__':
     
     g = Graph()
