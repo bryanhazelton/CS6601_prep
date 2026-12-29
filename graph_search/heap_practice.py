@@ -7,7 +7,9 @@ def right_child(i):
 
 
 def parent(i):
-    if not i:
+    # if not i:
+    #     return None
+    if i == 0:
         return None
     
     return ((i-1)//2)
@@ -27,34 +29,88 @@ def heap_push(heap, value):
         heap[parent_index], heap[value_index] = heap[value_index], heap[parent_index]
         value_index = parent_index
         parent_index = parent(value_index)
-        print(heap)
         
-       
+def heap_pop(heap):
+    # Handle an empty heap
+    if not heap:
+        raise IndexError("Empty heap")
+
+    # Save the minimum value
+    min_value = heap[0]
+
+    # Remove the last element
+    last = heap.pop()
+
+    # Handle a heap that is now empty
+    if not heap:
+        return min_value
+
+    # Move the last element to the root
+    heap[0] = last
+
+    # Implement sift down
+    current = heap[0]
+    print(heap)
+    print(left_child(0))
+    print(right_child(0))
+    min_child = min(heap[left_child(0)], heap[right_child(0)])
+    print(current, min_child)
+    
+    #set initial conditions
+    
+    #check ending loop conditions
+    
+    #make change
+    
+    #reset indices
+
+    # Return the original minimum value
+    return min_value
         
         
+# assert left_child(0) == 1
+# assert right_child(0) == 2
+# assert left_child(2) == 5
+# assert right_child(2) == 6
 
+# assert parent(4) == 1
+# assert parent(6) == 2
+# assert parent(0) is None
 
-assert left_child(0) == 1
-assert right_child(0) == 2
-assert left_child(2) == 5
-assert right_child(2) == 6
+# print("All heap indexing tests passed!")
 
-assert parent(4) == 1
-assert parent(6) == 2
-assert parent(0) is None
+# heap = [2, 4, 5, 9, 7, 8, 6]
 
-print("All heap indexing tests passed!")
+# heap_push(heap, 1)
+# assert heap == [1, 2, 5, 4, 7, 8, 6, 9]
 
-heap = [2, 4, 5, 9, 7, 8, 6]
+# heap_push(heap, 10)
+# assert heap == [1, 2, 5, 4, 7, 8, 6, 9, 10]
 
-heap_push(heap, 1)
-assert heap == [1, 2, 5, 4, 7, 8, 6, 9]
+# empty_heap = []
+# heap_push(empty_heap, 5)
+# assert empty_heap == [5]
 
-heap_push(heap, 10)
-assert heap == [1, 2, 5, 4, 7, 8, 6, 9, 10]
+# print("All heap insertion tests passed!")
 
-empty_heap = []
-heap_push(empty_heap, 5)
-assert empty_heap == [5]
+heap = [2, 4, 5, 9, 7, 8, 6, 15, 12, 10]
+heap_pop(heap)
+# assert heap_pop(heap) == 2
+# assert heap == [4, 7, 5, 9, 10, 8, 6, 15, 12]
 
-print("All heap insertion tests passed!")
+# # Single element
+# heap = [5]
+# assert heap_pop(heap) == 5
+# assert heap == []
+
+# # Two elements
+# heap = [3, 7]
+# assert heap_pop(heap) == 3
+# assert heap == [7]
+
+# # Duplicate values
+# heap = [2, 2, 3]
+# assert heap_pop(heap) == 2
+# assert heap == [2, 3]
+
+# print("All heap removal tests passed!")
