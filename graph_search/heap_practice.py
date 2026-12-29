@@ -24,8 +24,9 @@ def heap_push(heap, value):
     
     #implement sift up
     parent_index = parent(value_index)
+    
     while parent_index is not None and heap[value_index] < heap[parent_index]:
-        
+
         heap[parent_index], heap[value_index] = heap[value_index], heap[parent_index]
         value_index = parent_index
         parent_index = parent(value_index)
@@ -37,6 +38,7 @@ def heap_pop(heap):
 
     # Save the minimum value
     min_value = heap[0]
+    
 
     # Remove the last element
     last = heap.pop()
@@ -49,12 +51,38 @@ def heap_pop(heap):
     heap[0] = last
 
     # Implement sift down
-    current = heap[0]
+
+    
+    #current_idx follows root value, swap_idx indicates child to swap
+    current_idx = 0
+    
+    while left_child(current_idx) < len(heap):
+        
+        left_child_idx = left_child(current_idx)
+        right_child_idx = right_child(current_idx)
+            
+        smallest_idx = left_child_idx
+        
+        if heap[right_child_idx] < heap[left_child_idx]:
+            smallest_idx = right_child_idx
+            
+        if heap[current_idx] <= heap[smallest_idx]:
+            break
+        
+        heap[current_idx], heap[smallest_idx] = heap[smallest_idx], heap[current_idx]
+        
+        current_idx = smallest_idx
+    
+    
+    print(min_value)  
     print(heap)
-    print(left_child(0))
-    print(right_child(0))
-    min_child = min(heap[left_child(0)], heap[right_child(0)])
-    print(current, min_child)
+    return min_value
+       
+            
+        
+            
+        
+
     
     #set initial conditions
     
@@ -65,7 +93,7 @@ def heap_pop(heap):
     #reset indices
 
     # Return the original minimum value
-    return min_value
+    
         
         
 # assert left_child(0) == 1
@@ -95,22 +123,22 @@ def heap_pop(heap):
 
 heap = [2, 4, 5, 9, 7, 8, 6, 15, 12, 10]
 heap_pop(heap)
-# assert heap_pop(heap) == 2
-# assert heap == [4, 7, 5, 9, 10, 8, 6, 15, 12]
+assert heap_pop(heap) == 2
+assert heap == [4, 7, 5, 9, 10, 8, 6, 15, 12]
 
-# # Single element
-# heap = [5]
-# assert heap_pop(heap) == 5
-# assert heap == []
+# Single element
+heap = [5]
+assert heap_pop(heap) == 5
+assert heap == []
 
-# # Two elements
-# heap = [3, 7]
-# assert heap_pop(heap) == 3
-# assert heap == [7]
+# Two elements
+heap = [3, 7]
+assert heap_pop(heap) == 3
+assert heap == [7]
 
-# # Duplicate values
-# heap = [2, 2, 3]
-# assert heap_pop(heap) == 2
-# assert heap == [2, 3]
+# Duplicate values
+heap = [2, 2, 3]
+assert heap_pop(heap) == 2
+assert heap == [2, 3]
 
-# print("All heap removal tests passed!")
+print("All heap removal tests passed!")
