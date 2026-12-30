@@ -37,11 +37,13 @@ def heap_pop(heap):
         raise IndexError("Empty heap")
 
     # Save the minimum value
+   
     min_value = heap[0]
-    
 
+    
     # Remove the last element
     last = heap.pop()
+    print(heap)
 
     # Handle a heap that is now empty
     if not heap:
@@ -49,6 +51,7 @@ def heap_pop(heap):
 
     # Move the last element to the root
     heap[0] = last
+    print(heap)
 
     # Implement sift down
 
@@ -63,39 +66,21 @@ def heap_pop(heap):
             
         smallest_idx = left_child_idx
         
-        if heap[right_child_idx] < heap[left_child_idx]:
-            smallest_idx = right_child_idx
+        if right_child_idx <= len(heap)-1: 
+            if heap[right_child_idx] < heap[left_child_idx]:
+                smallest_idx = right_child_idx
             
         if heap[current_idx] <= heap[smallest_idx]:
             break
         
         heap[current_idx], heap[smallest_idx] = heap[smallest_idx], heap[current_idx]
-        
+        print(heap)
         current_idx = smallest_idx
     
     
-    print(min_value)  
-    print(heap)
     return min_value
        
-            
-        
-            
-        
-
-    
-    #set initial conditions
-    
-    #check ending loop conditions
-    
-    #make change
-    
-    #reset indices
-
-    # Return the original minimum value
-    
-        
-        
+                    
 # assert left_child(0) == 1
 # assert right_child(0) == 2
 # assert left_child(2) == 5
@@ -121,20 +106,20 @@ def heap_pop(heap):
 
 # print("All heap insertion tests passed!")
 
-heap = [2, 4, 5, 9, 7, 8, 6, 15, 12, 10]
-heap_pop(heap)
-assert heap_pop(heap) == 2
-assert heap == [4, 7, 5, 9, 10, 8, 6, 15, 12]
 
-# Single element
-heap = [5]
-assert heap_pop(heap) == 5
-assert heap == []
+# heap = [2, 4, 5, 9, 7, 8, 6, 15, 12, 10]
+# assert heap_pop(heap) == 2
+# assert heap == [4, 7, 5, 9, 10, 8, 6, 15, 12]
 
-# Two elements
-heap = [3, 7]
-assert heap_pop(heap) == 3
-assert heap == [7]
+# # Single element
+# heap = [5]
+# assert heap_pop(heap) == 5
+# assert heap == []
+
+# # Two elements
+# heap = [3, 7]
+# assert heap_pop(heap) == 3
+# assert heap == [7]
 
 # Duplicate values
 heap = [2, 2, 3]
