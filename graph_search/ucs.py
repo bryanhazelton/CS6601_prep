@@ -23,6 +23,7 @@ def ucs(graph, start, goal):
         current_cost, current = frontier.dequeue()
         
         if current_cost > best_cost[current]:
+            print("Stale entry detected and skipped")
             continue
         
         if current == goal:
@@ -31,7 +32,7 @@ def ucs(graph, start, goal):
         neighbors = sorted(graph.neighbors(current))
         
         for neighbor in neighbors:
-            new_cost = current_cost + graph.getedgeweight(current, neighbor)
+            new_cost = current_cost + graph.get_edge_weight(current, neighbor)
             
             if new_cost < best_cost.get(neighbor, float("inf")):
                 best_cost[neighbor] = new_cost
