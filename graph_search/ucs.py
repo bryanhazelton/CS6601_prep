@@ -23,7 +23,7 @@ def ucs(graph, start, goal):
         current_cost, current = frontier.dequeue()
         
         if current_cost > best_cost[current]:
-            print("Stale entry detected and skipped")
+            # print("Stale entry detected and skipped")
             continue
         
         if current == goal:
