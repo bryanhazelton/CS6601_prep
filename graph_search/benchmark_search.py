@@ -77,11 +77,17 @@ def benchmark():
         
     return pd.DataFrame(results)
 
-def polyfit(x, y):
+def calculate_slopes(results):
     
-    slope, intercept = np.polyfit(x, y, 1)
+    log_vertices = np.log(results["Vertices"])
+    log_bfs = np.log(results["BFS Time"])
+    log_ucs = np.log(results["UCS Time"])
     
-    return slope, intercept
+    bfs_slope, bfs_intercept = np.polyfit(log_vertices, log_bfs, 1)
+    ucs_slope, ucs_intercept = np.polyfit(log_vertices, log_ucs, 1)
+    
+    print(bfs_slope)
+    print(ucs_slope)
 
 def plot_results(results):
 
@@ -89,16 +95,44 @@ def plot_results(results):
 
     # Plot 1: Linear runtime comparison
     # ax[0, 0]
+    ax[0, 0].plot(results["Vertices"], results["BFS Time"], label="BFS")
+    ax[0, 0].plot(results["Vertices"], results["UCS Time"], label="UCS")
+    ax[0, 0].set_title("Linear Run Time Comparision")
+    ax[0, 0].set_xlabel("Vertices")
+    ax[0, 0].set_ylabel("Execution Time (seconds)")
 
     # Plot 2: Log-log runtime comparison
     # ax[0, 1]
-
+    ax[0, 1].loglog(results["Vertices"],results["BFS Time"], label="BFS")
+    ax[0, 1].loglog(results["Vertices"],results["UCS Time"], label="UCS")
+    ax[0, 1].set_title("Log-log runtime comparison")
+    ax[0, 1].set_xlabel("Log n(Vertices)")
+    ax[0, 1].set_ylabel("Log-log Run Time Comparison")
     # Plot 3: BFS speedup
     # ax[1, 0]
+    ax[1, 0].plot(results["Vertices"], results["BFS Speedup"], marker="o")
+    ax[1, 0].set_title("BFS Speedup")
+    ax[1, 0].set_xlabel("Log n(Vertices)")
+    ax[1, 0].set_ylabel("BFS Speedup Calculation")
+    ax[1, 0].set_ylim(0, 6)
+    ax[1, 0].set_xscale("log")
 
     # Plot 4: Runtime reduction
     # ax[1, 1]
-
+    vertices_labels = results["Vertices"].astype(str)
+    ax[1, 1].bar(vertices_labels, results["Runtime Reduction (%)"])
+    ax[1, 1].set_title("Runtime Reduction %")
+    ax[1, 1].set_xlabel("Vertices")
+    ax[1, 1].set_ylabel("Runtime Reduction %")
+    ax[1, 1].set_ylim(0, 100)
+    
+    ax[0, 0].legend()
+    ax[0, 1].legend()
+    
+    for axis in ax.flat:
+        axis.grid(True, alpha=0.3)
+        axis.set_axisbelow(True)
+        
     fig.tight_layout()
 
     fig.savefig("bfs_ucs_comparison.png", dpi=300)
@@ -135,14 +169,13 @@ if __name__=="__main__":
     results["Runtime Reduction (%)"] = (results["Time Saved"]/results["UCS Time"]) * 100
     print(results.to_string(index=False))
     
-    log_vertices = np.log(results["Vertices"])
-    log_bfs = np.log(results["BFS Time"])
-    log_ucs = np.log(results["UCS Time"])
+    calculate_slopes(results)
     
-    bfs_slope, bfs_intercept = polyfit(log_vertices, log_bfs)
-    print(bfs_slope, bfs_intercept)
-    ucs_slope, ucs_intercept = polyfit(log_vertices, log_ucs)
-    print(ucs_slope, ucs_intercept)
+    plot_results(results)
+    
+   
+    
+    
     
     
     
