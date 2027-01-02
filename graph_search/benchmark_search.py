@@ -138,13 +138,7 @@ def plot_results(results):
     fig.savefig("bfs_ucs_comparison.png", dpi=300)
 
     plt.show()
-
-
-        
-        
-        
-        
-        
+  
 if __name__=="__main__":
     
     # g = generate_grid(5)
